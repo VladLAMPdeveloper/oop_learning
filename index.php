@@ -14,17 +14,18 @@ require_once __DIR__ . '/src/bootstrap.php';
 // echo '<h1>Інкапсуляція</h1>';
 // echo '<p>' . htmlspecialchars($user->getName()) . ' (' . htmlspecialchars($user->getEmail()) . ')</p>';
 
-$connection = new DatabaseConnection('db', 3306, 'app', 'app', 'secret');
-$repo = new PdoUserRepository($connection->pdo());
-$repo->migrate();
+// $connection = new DatabaseConnection('db', 3306, 'app', 'app', 'secret');
+// $repo = new PdoUserRepository($connection->pdo());
+// $repo->migrate();
 
-$repo->add(new User('Iryna', 'user@example.com'));
-$repo->add(new Admin('Olga', 'admin@example.com'));
+// $repo->add(new User('Iryna', 'user@example.com'));
+// $repo->add(new Admin('Olga', 'admin@example.com'));
 
 
-echo '<h1>Інтерфейс + реалізація</h1>';
-echo '<ul>';
-foreach ($repo->all() as $person) {
-    echo '<li>' . htmlspecialchars($person->getName()) . ' — ' . htmlspecialchars($person->describeRole()) . '</li>';
-}
-echo '</ul>';
+// echo '<h1>Інтерфейс + реалізація</h1>';
+// echo '<ul>';
+// foreach ($repo->all() as $person) {
+//     echo '<li>' . htmlspecialchars($person->getName()) . ' — ' . htmlspecialchars($person->describeRole()) . '</li>';
+// }
+// echo '</ul>';
+echo "new site";
