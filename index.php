@@ -15,13 +15,20 @@ require_once __DIR__ . '/src/bootstrap.php';
 // echo '<p>' . htmlspecialchars($user->getName()) . ' (' . htmlspecialchars($user->getEmail()) . ')</p>';
 
 $connection = new DatabaseConnection('db', 3306, 'app', 'app', 'secret');
-$repo = new PdoUserRepository($connection->pdo());
-$repo->migrate();
 
-$repo->add(new User('Iryna', 'user@example.com'));
-$repo->add(new Admin('Olga', 'admin@example.com'));
+try {
+    $pdo = $connection->pdo();
+    $pdo->beginTransaction();
+    $repo = new PdoUserRepository($pdo);
+    // $repo->migrate();
+    $repo->add(new User('Iryna', 'user@example.com'));
+    $repo->add(new Admin('Olga', 'admin@example.com'));
 
-
+    $pdo->commit();
+} catch (\Exception | Throwable $e) {
+    $pdo->rollBack();
+    throw $e;
+}
 echo '<h1>Інтерфейс + реалізація</h1>';
 echo '<ul>';
 foreach ($repo->all() as $person) {
